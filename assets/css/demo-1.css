@@ -3374,7 +3374,7 @@ i.msicon.msi-star.fill {
 }
 
 .ms-header-bottom {
-  padding: 12px 0;
+  padding: 22px 0;
 }
 
 .ms-flex {
@@ -3394,7 +3394,7 @@ i.msicon.msi-star.fill {
   text-align: left;
 }
 .header-logo img {
-  width: 140px;
+  width: 180px;
 }
 
 .col.ms-header-logo {
@@ -3658,15 +3658,15 @@ div#ms-main-menu-desk {
 }
 .ms-main-menu ul li a {
   -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-  font-size: 14px;
-  line-height: 55px;
-  text-decoration: none;
-  text-transform: capitalize;
-  color: #17181c;
-  display: block;
-  font-weight: 500;
-  position: relative;
+transition: all 0.3s ease-in-out;
+    font-size: 14.5px;
+    line-height: 55px;
+    text-decoration: none;
+    text-transform: capitalize;
+    color: #17181c;
+    display: block;
+    font-weight: 600;
+    position: relative;
 }
 .ms-main-menu ul li a i {
   -webkit-transition: all 0.3s ease-in-out;
@@ -7023,3 +7023,198 @@ section.ms-instagram-section {
   }
 }
 /*# sourceMappingURL=demo-1.css.map */
+
+
+
+
+
+
+
+
+
+/*-------------------------------------------------
+   Faq Page CSS
+---------------------------------------------------*/
+.ms-accordion.style-1 .ms-accordion-item {
+  border-color: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.ms-accordion.style-1 .ms-accordion-item:not(:last-child) {
+  margin-bottom: 10px;
+}
+.ms-accordion.style-1 .ms-accordion-item .ms-accordion-header {
+  margin: 0;
+  padding: 15px 35px 15px 15px;
+  background-color: #f5f4f9;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  position: relative;
+}
+.ms-accordion.style-1 .ms-accordion-item .ms-accordion-header:after {
+  content: "\f107";
+  width: 15px;
+  height: 15px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  font-family: "MsIcons";
+  cursor: pointer;
+  font-size: 24px;
+  color: #17181c;
+  font-weight: 400;
+  position: absolute;
+  top: 20px;
+  right: 15px;
+}
+.ms-accordion.style-1 .ms-accordion-body {
+  padding: 15px;
+  font-size: 14px;
+  color: #777;
+  border-bottom: 1px solid #eee;
+  display: none;
+  line-height: 24px;
+  background: #fafafd;
+}
+.ms-accordion.style-1 .ms-accordion-body code {
+  font-weight: 600;
+  font-size: 14px;
+  color: #3e9172;
+}
+.ms-accordion.style-1 .ms-accordion-body.show {
+  display: block;
+}
+
+/*-------------------------------------------------
+  Login Page CSS
+---------------------------------------------------*/
+.ms-login-content {
+  max-width: 1000px;
+  margin: auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+}
+.ms-login-content .ms-login-box {
+  width: 50%;
+  padding: 0 15px;
+}
+
+.ms-login-wrapper {
+  max-width: 530px;
+  margin: 0 auto 0;
+}
+.ms-login-wrapper .ms-login-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.ms-login-wrapper .ms-login-container {
+  padding: 30px;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  text-align: left;
+  background-color: #fff;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form form {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form label {
+  margin-bottom: 10px;
+  color: #17181c;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form input {
+  width: 300;
+  margin-bottom: 27px;
+  padding: 0 15px;
+  background-color: transparent;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  color: #777;
+  font-size: 14px;
+  outline: none;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form .ms-login-wrap + .ms-login-wrap input {
+  margin-bottom: 15px;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form .ms-login-fp label {
+  margin-bottom: 0;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form .ms-login-fp label a {
+  margin-top: 10px;
+  color: #777;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form .ms-login-btn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form .ms-login-btn {
+  margin-top: 30px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form .ms-login-btn span {
+  color: #777;
+  font-size: 14px;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form .ms-login-btn span a {
+  color: #17181c;
+}
+.ms-login-wrapper .ms-login-container .ms-login-form .ms-login-btn span a:hover {
+  color: #3e9172;
+}
+
+.ms-login-img img {
+  width: 100%;
+  border-radius: 3px;
+}
