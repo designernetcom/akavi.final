@@ -5264,7 +5264,8 @@ body.ms-menu-open:before {
   color: #3e9172;
 }
 .ms-single-blog-item .single-blog-info .single-blog-detail h3 {
-  font-size: 22px;
+  margin: 20px 0px;
+  font-size: 30px;
   font-weight: 600;
   color: #17181c;
 }
