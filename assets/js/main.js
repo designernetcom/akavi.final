@@ -490,10 +490,10 @@
   });
 
   /*----------------------------- Accordians toggle (faq page) -------------------------------- */
-  $('.ms-accordion-header').on("click", function () {
-    $(this).parent().siblings().children(".ms-accordion-body").slideUp();
-    $(this).parent().find(".ms-accordion-body").slideToggle();
-  });
+  // $('.ms-accordion-header').on("click", function () {
+  //   $(this).parent().siblings().children(".ms-accordion-body").slideUp();
+  //   $(this).parent().find(".ms-accordion-body").slideToggle();
+  // });
 
   /*----------------------------- List Grid View -------------------------------- */
   $('.ms-gl-btn').on('click', 'button', function () {
@@ -632,6 +632,102 @@
               relatedProductsCarousel.trigger("next.owl.carousel");
             });
           });
+
+
+
+
+
+
+
+
+
+
+
+/*----------------------------- random related product  ------------------------------ */
+
+          document.addEventListener("DOMContentLoaded", function () {
+  const $carousel = $(".new-product-carousel");
+
+  // 🔀 Shuffle cards before initializing Owl
+  function shuffleCards($carousel) {
+    const cards = Array.from($carousel.children());
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    cards.forEach(card => $carousel.append(card));
+  }
+
+  // 🦉 Initialize Owl Carousel (your exact configuration)
+  function initOwl($carousel) {
+    $carousel.owlCarousel({
+      loop: true,
+      dots: false,
+      nav: false,
+      smartSpeed: 1000,
+      autoplay: false,
+      items: 3,
+      responsiveClass: true,
+      responsive: {
+        0: { items: 1 },
+        421: { items: 2 },
+        768: { items: 3 },
+        992: { items: 3 },
+        1200: { items: 4 },
+        1367: { items: 5 }
+      }
+    });
+
+    // 🎯 Connect your navigation buttons
+ 
+  }
+
+  // 🧩 Main logic — shuffle before or after initialization
+  if (!$carousel.hasClass("owl-loaded")) {
+    // If Owl not yet initialized → shuffle first, then init
+    shuffleCards($carousel);
+    initOwl($carousel);
+  } else {
+    // If Owl already initialized → destroy, reshuffle, reinit
+    $carousel.trigger("destroy.owl.carousel");
+    $carousel.removeClass("owl-loaded owl-hidden");
+    $carousel.find(".owl-stage-outer").children().unwrap(); // unwrap old Owl structure
+    shuffleCards($carousel);
+    initOwl($carousel);
+  }
+});
+
+
+
+
+
+
+
+
+
+
+/*----------------------------- random  product points  ------------------------------ */
+document.addEventListener("DOMContentLoaded", function () {
+  // Select all feature list containers inside .spec-box
+  const featureLists = document.querySelectorAll(".spec-box ul");
+
+  featureLists.forEach((ul) => {
+    // Get all <li> items
+    const listItems = Array.from(ul.children);
+
+    // Fisher-Yates Shuffle
+    for (let i = listItems.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [listItems[i], listItems[j]] = [listItems[j], listItems[i]];
+    }
+
+    // Re-append in new random order
+    listItems.forEach((li) => ul.appendChild(li));
+  });
+});
+
+
+
 
   /*----------------------------- single product Slider  ------------------------------ */
   $('.single-product-cover').slick({
@@ -889,6 +985,144 @@
 
 
 
+
+
+
+
+///Form/////////
+
+$(document).ready(function () {
+  $('#enquireForm').submit(function (e) {
+    e.preventDefault();
+
+    var name = $('#firstName').val().trim();
+    var email = $('#email').val().trim();
+    var phone = $('#phone').val().trim();
+    var message = $('#message').val().trim();
+    var newsletter = $('#newsletter').is(':checked');
+    var terms = $('#terms').is(':checked');
+
+    var name_regex = /^[a-zA-Z\s]*$/;
+    var email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Validate Phone
+    if (phone === "") {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Missing Phone',
+        text: 'Please enter your phone number.',
+        timer: 2000,
+        showConfirmButton: false
+      });
+      $('#phone').focus();
+      return false;
+    }
+
+    // Validate Name
+    if (!name.match(name_regex) || name === "") {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Invalid Name',
+        text: 'Please enter a valid name (letters and spaces only).',
+        timer: 2000,
+        showConfirmButton: false
+      });
+      $('#firstName').focus();
+      return false;
+    }
+
+    // Validate Email
+    if (!email.match(email_regex) || email === "") {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Invalid Email',
+        text: 'Please enter a valid email address.',
+        timer: 2000,
+        showConfirmButton: false
+      });
+      $('#email').focus();
+      return false;
+    }
+
+    // Validate Terms checkbox
+    if (!terms) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Terms Not Accepted',
+        text: 'You must agree to the Terms & Conditions.',
+        timer: 2000,
+        showConfirmButton: false
+      });
+      $('#terms').focus();
+      return false;
+    }
+
+    // Validate Message
+    if (message === "") {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Empty Message',
+        text: 'Please enter your message.',
+        timer: 2000,
+        showConfirmButton: false
+      });
+      $('#message').focus();
+      return false;
+    }
+
+    // Disable button & change text
+    var $btn = $(this).find('button[type="submit"]');
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Sending...');
+
+    // Prepare form data manually because no name attrs
+    var formData = {
+      name: name,
+      email: email,
+      phone: phone,
+      message: message,
+      newsletter: newsletter ? 'yes' : 'no',
+      terms: terms ? 'yes' : 'no'
+    };
+
+    $.ajax({
+      url: 'contact_vaild.php', // your PHP handler URL
+      type: 'POST',
+      data: formData,
+      success: function (response) {
+        if (response.trim() === 'sent') {
+          Swal.fire({
+            icon: 'success',
+            title: 'Message Sent!',
+            text: 'Thank you for reaching out to us.',
+            timer: 3000,
+            showConfirmButton: false
+          });
+          $('#enquireForm')[0].reset();
+          $btn.html('<i class="fas fa-paper-plane me-2"></i>Send Enquiry').prop('disabled', false);
+        } else {
+          Swal.fire({
+            icon: 'error',
+            title: 'Submission Failed',
+            text: response,
+            timer: 3000,
+            showConfirmButton: false
+          });
+          $btn.html('<i class="fas fa-paper-plane me-2"></i>Retry').prop('disabled', false);
+        }
+      },
+      error: function () {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Something went wrong. Please try again.',
+          timer: 3000,
+          showConfirmButton: false
+        });
+        $btn.html('<i class="fas fa-paper-plane me-2"></i>Retry').prop('disabled', false);
+      }
+    });
+  });
+});
 
 
 

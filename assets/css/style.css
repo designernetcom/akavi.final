@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*--------------------------------------------------------------------------------- 
-Item Name: Masterkart - Multipurpose eCommerce HTML Template.
+Item Name: Masterkart - .
 Author: ashishmaraviya
 Version: 1.1.0
 Copyright 2024
@@ -2816,6 +2816,20 @@ i.msicon.msi-star.fill {
   text-overflow: ellipsis;
   font-family: "Poppins, sans-serif";
 }
+
+/* @media (max-width: 768px) {
+  .ms-product-inner .ms-pro-content .ms-pro-title a {
+    font-size: 12px !important;      
+    line-height: 20px;     
+    letter-spacing: 0.5px; 
+    white-space: normal;  
+    overflow: visible;    
+    text-overflow: clip;  
+  }
+} */
+
+
+
 .ms-product-inner .ms-pro-content .ms-pro-title a:hover {
   color: #3e9172;
 }
@@ -3415,8 +3429,8 @@ i.msicon.msi-star.fill {
 }
 
 .header_svg {
-  width: 26px;
-  height: 26px;
+  width: 56px;
+  height: 36px;
   fill: #3e9172;
 }
 
@@ -4975,9 +4989,7 @@ body.ms-menu-open:before {
   justify-content: space-between;
 }
 
-.ms-blog .section-title, .ms-news-section .section-title {
-  margin-bottom: 15px;
-}
+/* @ */
 .ms-blog .news-info, .ms-news-section .news-info {
   -webkit-transition: all 0.3s ease-in-out;
   transition: all 0.3s ease-in-out;
@@ -7564,9 +7576,16 @@ body.ms-menu-open:before {
   font-size: 16.5px;
   color: black;
   border-bottom: 1px solid #eee;
-  display: none;
+  /* remove display none */
+  overflow: hidden;
+  height: 0;
+  transition: height 0.3s ease;
   line-height: 24px;
   background: #fafafd;
+}
+.ms-accordion.style-1 .ms-accordion-item.active > .ms-accordion-body {
+  /* height will be controlled by JS */
+  height: auto; /* fallback */
 }
 .ms-accordion.style-1 .ms-accordion-body code {
   font-weight: 600;
@@ -7575,6 +7594,14 @@ body.ms-menu-open:before {
 }
 .ms-accordion.style-1 .ms-accordion-body.show {
   display: block;
+}
+.ms-accordion.style-1 .ms-accordion-item.active > .ms-accordion-header {
+  background-color: #D02F1F !important;
+  color: white; /* optional: to keep text visible on red bg */
+}
+
+.ms-accordion.style-1 .ms-accordion-item.active > .ms-accordion-header:after {
+  color: white; /* also change the arrow color for contrast */
 }
 
 /*-------------------------------------------------
@@ -9381,13 +9408,13 @@ body.ms-menu-open:before {
   transition: all 0.3s ease;
 }
 
-.ms-header-cat.sticky {
+/* .ms-header-cat.sticky {
   position: fixed;
   top: 0;
   left: 0;
-  background: #fff; /* so content behind isn’t visible */
+  background: #fff; 
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
+} */
 .ms-single-product .ms-single-pro-tab-nav li {
   display: inline-block;
   float: left;
@@ -10149,6 +10176,45 @@ body.ms-menu-open:before {
                               transform: translate3d(0, 0, 0);
                             }
                           }
+                      @media (max-width: 576px) {
+  .modal-dialog {
+    max-width: 95vw !important; /* prevent overflow */
+    margin: 1rem auto !important;
+  }
+
+  .modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2) !important;
+    overflow: hidden;
+  }
+
+  .modal-body {
+    padding: 1rem !important;
+    box-sizing: border-box !important;
+  }
+
+  #enquireForm {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* fix form controls to fit nicely */
+  .form-control,
+  .form-select,
+  textarea.form-control {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* keep buttons from stretching weird */
+  .btn-submit {
+    width: 100% !important;
+    padding: 12px !important;
+    font-size: 1rem !important;
+  }
+}
 
 
 
@@ -10651,10 +10717,10 @@ body.ms-menu-open:before {
 
 
 
-
+/* 
   .ms-header-cat {
         position: relative;
-        /* normal flow initially */
+    
         width: 100%;
         z-index: 9999;
         transition: all 0.3s ease;
@@ -10665,6 +10731,69 @@ body.ms-menu-open:before {
         top: 0;
         left: 0;
         background: #fff;
-        /* so content behind isn’t visible */
+      
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      }
+      } */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        .social-icons {
+            position: fixed;
+            left: 20px;
+            top: 93%;
+            transform: translateY(-50%);
+
+           
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #6B8E23;
+            /* Ayurvedic green */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .social-icon img {
+            width: 60%;
+            height: auto;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+     
+
+        .whatsapp {
+            background: #25D366;
+        }
+
+        /* WhatsApp green */
+        .whatsapp:hover {
+            background: #1DA851;
+        }
+
+    
